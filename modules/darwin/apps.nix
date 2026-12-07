@@ -1,11 +1,13 @@
 {
   pkgs,
   username,
+  rex,
   ...
 }: {
   # Darwin-specific packages (not available/needed on Linux)
   environment.systemPackages = with pkgs; [
     pam-reattach
+    rex.packages.${pkgs.stdenv.hostPlatform.system}.rex
   ];
 
   # Set VLC as default media player on every activation (idempotent)
