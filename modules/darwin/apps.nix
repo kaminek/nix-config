@@ -66,7 +66,7 @@
       "mise"
       "act"
       "tfenv"
-      "zplug"
+      "antidote"
       "mysql-client"
       "prek"
       "libmagic"

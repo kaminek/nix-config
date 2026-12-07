@@ -201,6 +201,11 @@
   # Create /etc/zshrc that loads the nix-darwin environment.
   # this is required if you want to use darwin's default shell - zsh
   programs.zsh.enable = true;
+  # ZDOTDIR .zshrc runs its own cached compinit + starship prompt;
+  # skip the global uncached compinit/bashcompinit and the unused suse prompt
+  programs.zsh.enableGlobalCompInit = false;
+  programs.zsh.enableBashCompletion = false;
+  programs.zsh.promptInit = "";
   environment.shells = [
     pkgs.zsh
   ];
