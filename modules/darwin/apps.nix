@@ -51,7 +51,7 @@
       cleanup = "zap";
     };
 
-    masApps = { };
+    masApps = {};
 
     taps = [
       "nikitabobko/tap"
