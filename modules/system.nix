@@ -188,8 +188,9 @@
   ];
 
   # Set SSL certificate environment variables
+  # ZDOTDIR is set in ~/.zshenv, not here: /etc/zshenv exporting it clobbers
+  # the ZDOTDIR Rex uses to resume programs (claude etc.) after a restart.
   environment.variables = {
-    ZDOTDIR = "$HOME/.config/zsh";
     SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
     NIX_SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
     REQUESTS_CA_BUNDLE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
